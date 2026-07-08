@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salaire - Dividendes SAS/SARL | Télécharger l'appli</title>
+<style>
+  :root {
+    --navy: #042C53;
+    --blue-dark: #0C447C;
+    --blue-mid: #378ADD;
+    --blue-pale: #E6F1FB;
+    --purple-badge: #DED2F5;
+    --purple-text: #55308F;
+    --text-secondary: #5F5E5A;
+    --border: #D3D1C7;
+    --green: #146E3C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #fff;
+    color: var(--navy);
+    min-height: 100vh;
+  }
+  .wrap {
+    display: flex;
+    min-height: 100vh;
+  }
+  .panel-left {
+    background: var(--blue-pale);
+    flex: 1 1 55%;
+    padding: 64px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .panel-right {
+    flex: 1 1 45%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: #fff;
+  }
+  .quote-mark {
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--blue-mid);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+    line-height: 1.25;
+    max-width: 520px;
+  }
+  .divider {
+    width: 70px;
+    height: 3px;
+    background: var(--blue-mid);
+    margin: 22px 0;
+  }
+  p.body-text {
+    font-size: 18px;
+    line-height: 1.6;
+    text-align: justify;
+    max-width: 520px;
+    margin-bottom: 18px;
+  }
+  p.body-text.secondary { color: var(--text-secondary); }
+  p.body-text.primary { color: var(--blue-dark); }
+  .app-name {
+    margin-top: 20px;
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .app-tagline {
+    font-size: 15px;
+    color: var(--blue-dark);
+    margin-bottom: 24px;
+  }
+  .badges {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .store-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .store-btn:hover { opacity: 0.88; }
+  .store-btn:active { transform: scale(0.98); }
+  .store-btn .glyph { font-size: 18px; width: 20px; text-align: center; }
+  .store-btn .labels { display: flex; flex-direction: column; text-align: left; }
+  .store-btn .small { font-size: 9px; letter-spacing: 0.04em; opacity: 0.75; text-transform: uppercase; }
+  .store-btn .big { font-size: 15px; font-weight: 600; }
+
+  .phone {
+    width: 280px;
+    background: #1c1c1e;
+    border-radius: 34px;
+    padding: 10px;
+  }
+  .screen {
+    background: #fff;
+    border-radius: 24px;
+    padding: 16px 14px 20px;
+  }
+  .status-time { font-size: 11px; color: #141414; margin-bottom: 10px; }
+  .screen-title { font-size: 14px; font-weight: 700; color: #141414; margin-bottom: 12px; }
+  .compare-card {
+    background: #f7f8fa;
+    border: 1px solid #e1e3e7;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .badge-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+  }
+  .badge-tag.sas { background: #c8e1fa; color: var(--blue-dark); }
+  .badge-tag.sarl { background: var(--purple-badge); color: var(--purple-text); }
+  .card-title { font-size: 10px; font-weight: 700; color: #1e1e1e; margin-left: 6px; }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5px;
+    color: #5a5a5a;
+    padding: 3px 0;
+  }
+  .row .val { font-weight: 700; color: #1e1e1e; }
+  .row.total { color: var(--green); font-weight: 700; }
+  .row.total .val { color: var(--green); }
+
+  .status {
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .status.hidden { display: none; }
+
+  @media (max-width: 860px) {
+    .wrap { flex-direction: column; }
+    .panel-left { padding: 40px 24px; }
+    .panel-right { padding: 24px; }
+    h1, p.body-text { max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="panel-left">
+    <div class="quote-mark">&ldquo;</div>
+    <h1>Vaut-il mieux me verser un salaire ou des dividendes&nbsp;?</h1>
+    <div class="divider"></div>
+    <p class="body-text primary">La question que tout dirigeant de SAS ou SARL vous pose tôt ou tard.</p>
+    <p class="body-text secondary">Donnez-lui une réponse chiffrée et fiable en 2 minutes&nbsp;: charges sociales, fiscalité, revenu disponible.</p>
+
+    <div class="app-name">Salaire - Dividendes SAS/SARL</div>
+    <div class="app-tagline">Le gestionnaire de patrimoine</div>
+
+    <div class="badges">
+      <a id="play-btn" class="store-btn" href="https://play.google.com/store/apps/details?id=fr.bsagency.optimiseur">
+        <span class="glyph">&#9658;</span>
+        <span class="labels">
+          <span class="small">Disponible sur</span>
+          <span class="big">Google Play</span>
+        </span>
+      </a>
+      <a id="ios-btn" class="store-btn" href="https://apps.apple.com/fr/app/salaire-dividendes-sas-sarl/id6782610162">
+        <span class="glyph"></span>
+        <span class="labels">
+          <span class="small">Télécharger dans l'</span>
+          <span class="big">App Store</span>
+        </span>
+      </a>
+    </div>
+
+    <p id="status" class="status hidden">Redirection en cours&hellip;</p>
+  </div>
+
+  <div class="panel-right">
+    <div class="phone">
+      <div class="screen">
+        <div class="status-time">9:46</div>
+        <div class="screen-title">Comparaison des optimums</div>
+
+        <div class="compare-card">
+          <span class="badge-tag sas">SAS</span><span class="card-title">Président assimilé salarié</span>
+          <div class="row"><span>Rémunération brute optimale</span><span class="val">600 €</span></div>
+          <div class="row"><span>Salaire net perçu</span><span class="val">475 €</span></div>
+          <div class="row"><span>Cotisations sociales</span><span class="val">360 €</span></div>
+          <div class="row"><span>IS payé</span><span class="val">33 041 €</span></div>
+          <div class="row"><span>Dividendes nets</span><span class="val">87 292 €</span></div>
+          <div class="row"><span>IR sur salaire</span><span class="val">0 €</span></div>
+          <div class="row total"><span>Revenu net total</span><span class="val">87 766 €</span></div>
+        </div>
+
+        <div class="compare-card">
+          <span class="badge-tag sarl">SARL</span><span class="card-title">Gérant majoritaire TNS</span>
+          <div class="row"><span>Rémunération brute optimale</span><span class="val">148 800 €</span></div>
+          <div class="row"><span>Salaire net perçu</span><span class="val">106 326 €</span></div>
+          <div class="row"><span>Cotisations sociales</span><span class="val">42 474 €</span></div>
+          <div class="row"><span>IS payé</span><span class="val">180 €</span></div>
+          <div class="row"><span>Dividendes nets</span><span class="val">699 €</span></div>
+          <div class="row"><span>IR sur salaire</span><span class="val">15 901 €</span></div>
+          <div class="row total"><span>Revenu net total</span><span class="val">91 194 €</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var PLAY_URL = "https://play.google.com/store/apps/details?id=fr.bsagency.optimiseur";
+  var IOS_URL = "https://apps.apple.com/fr/app/salaire-dividendes-sas-sarl/id6782610162";
+
+  var ua = navigator.userAgent || navigator.vendor || window.opera;
+  var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  var isAndroid = /android/i.test(ua);
+
+  if (isAndroid || isIOS) {
+    document.getElementById("status").classList.remove("hidden");
+    var target = isIOS ? IOS_URL : PLAY_URL;
+    setTimeout(function () {
+      window.location.href = target;
+    }, 700);
+  }
+</script>
+
+</body>
+</html>
